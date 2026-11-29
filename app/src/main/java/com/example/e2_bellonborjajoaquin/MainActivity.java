@@ -1,8 +1,12 @@
 package com.example.e2_bellonborjajoaquin;
 
+import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -14,6 +18,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private Toolbar toolbar;
+    private Button btnEstaciones;
+    private Button btnMiUbicacion;
+
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +36,11 @@ public class MainActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.Toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
+
+        btnEstaciones = findViewById(R.id.btnEstaciones);
+        btnEstaciones.setOnClickListener(this::btnConsultarPuntosClick);
+        btnMiUbicacion = findViewById(R.id.btnMiUbicacion);
+        btnMiUbicacion.setOnClickListener(this::btnMiUbicacionClick);
     }
 
     @Override
@@ -52,5 +65,15 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    public void btnConsultarPuntosClick(View view) {
+        Intent intent = new Intent(this, EstacionesActivity.class);
+        startActivity(intent);
+    }
+
+    public void btnMiUbicacionClick(View view) {
+        Intent intent = new Intent(this, UbicacionActivity.class);
+        startActivity(intent);
     }
 }
