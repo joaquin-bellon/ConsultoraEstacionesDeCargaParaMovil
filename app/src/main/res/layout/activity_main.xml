@@ -44,7 +44,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.3"
+        android:layout_weight="0.2"
         android:orientation="vertical">
 
     </LinearLayout>
@@ -67,7 +67,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.2"
+        android:layout_weight="0.1"
         android:orientation="vertical"></LinearLayout>
 
     <TextView
@@ -95,12 +95,12 @@
         android:layout_height="0dp"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_weight="4"
+        android:layout_weight="4.4"
         android:visibility="visible"
         app:cardCornerRadius="20dp">
 
         <ImageView
-            android:id="@+id/coche"
+            android:id="@+id/ImgMapa"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:adjustViewBounds="true"
@@ -112,7 +112,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.4"
+        android:layout_weight="0.3"
         android:orientation="vertical"></LinearLayout>
 
     <Button
@@ -140,7 +140,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="2dp"
         android:layout_marginEnd="20dp"
         android:text="Mi Ubicación"
         android:textColor="#01591C"
@@ -154,10 +154,30 @@
         app:strokeColor="#01591C"
         app:strokeWidth="2.5dp" />
 
+    <Button
+        android:id="@+id/btnContactar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="20dp"
+        android:autoSizeMaxTextSize="10dp"
+        android:autoSizeMinTextSize="20dp"
+        android:autoSizeTextType="none"
+        android:autoText="false"
+        android:backgroundTint="#01591C"
+        android:text="Contactar"
+        android:textSize="18sp"
+        app:cornerRadius="11dp"
+        app:icon="@drawable/outline_person_24"
+        app:iconGravity="textStart"
+        app:iconPadding="15dp"
+        app:iconSize="30dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="0.3"
+        android:layout_weight="0.2"
         android:orientation="vertical"></LinearLayout>
 
     <ImageView

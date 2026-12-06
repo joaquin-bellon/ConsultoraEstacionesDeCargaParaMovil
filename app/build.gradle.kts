@@ -32,6 +32,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.play.services.location)
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.cardview)
@@ -40,4 +41,5 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation("com.android.volley:volley:1.2.1")
 }

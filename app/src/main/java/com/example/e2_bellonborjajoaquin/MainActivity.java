@@ -7,9 +7,12 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
@@ -20,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private Button btnEstaciones;
     private Button btnMiUbicacion;
+
+    private Button btnContactar;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -41,6 +46,14 @@ public class MainActivity extends AppCompatActivity {
         btnEstaciones.setOnClickListener(this::btnConsultarPuntosClick);
         btnMiUbicacion = findViewById(R.id.btnMiUbicacion);
         btnMiUbicacion.setOnClickListener(this::btnMiUbicacionClick);
+
+        btnContactar = findViewById(R.id.btnContactar);
+        btnContactar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mostrarAlertContacto();
+            }
+        });
     }
 
     @Override
@@ -55,13 +68,13 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Inicio", Toast.LENGTH_SHORT).show();
             return true;
         }else if (item.getItemId() == R.id.item_acerca) {
-            Toast.makeText(this, "Acerca de", Toast.LENGTH_SHORT).show();
+            mostrarAlertAcercaDe();
             return true;
         }else if (item.getItemId() == R.id.item_contacto) {
-            Toast.makeText(this, "Contacto", Toast.LENGTH_SHORT).show();
+            mostrarAlertContacto();
             return true;
         }else if (item.getItemId() == R.id.item_salir) {
-            Toast.makeText(this, "Salir", Toast.LENGTH_SHORT).show();
+            mostrarAlertSalir();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -76,4 +89,77 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, UbicacionActivity.class);
         startActivity(intent);
     }
+
+    private void mostrarAlertAcercaDe() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setIcon(android.R.drawable.ic_dialog_info);
+        builder.setTitle("Acerca de Cargadores Eléctricos");
+        builder.setMessage("""
+                    Aplicación v1.0
+                    Permite localizar puntos de recarga, consultar sus datos y ver su ubicación en el mapa.
+                    """);
+        builder.setPositiveButton("Aceptar", null);
+        builder.show();
+    }
+
+    private void mostrarAlertSalir() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Salir");
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setMessage("¿Desea salir de la aplicación?");
+        builder.setPositiveButton("Sí", (dialog, which) -> finishAffinity());
+        builder.setNegativeButton("No", null);
+        builder.show();
+    }
+
+    private void mostrarAlertContacto() {
+        View vista = getLayoutInflater().inflate(R.layout.dialog_contactos, null);
+        EditText editTextNombre = vista.findViewById(R.id.editTextNombre);
+        EditText editTextEmail = vista.findViewById(R.id.editTextEmail);
+        EditText editTextMensaje = vista.findViewById(R.id.editTextMensaje);
+        Spinner spinner = vista.findViewById(R.id.spinner);
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Contacto con soporte");
+        builder.setIcon(android.R.drawable.ic_dialog_email);
+        builder.setView(vista);
+        builder.setPositiveButton("Enviar", null);
+        builder.setNegativeButton("Cancelar", null);
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        Button botonEnviar = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        botonEnviar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean valido = true;
+                String nombre = editTextNombre.getText().toString().trim();
+                String email = editTextEmail.getText().toString().trim();
+                String mensaje = editTextMensaje.getText().toString().trim();
+                String motivo = spinner.getSelectedItem().toString();
+                if (nombre.isEmpty() || email.isEmpty() || mensaje.isEmpty()) {
+                    if (nombre.isEmpty()) {
+                        editTextNombre.setError("Introduce tu nombre");
+                        valido = false;
+                    }
+                    if (email.isEmpty()) {
+                        editTextEmail.setError("Introduce tu E-mail");
+                        valido = false;
+                    }
+                    if (mensaje.isEmpty()) {
+                        editTextMensaje.setError("Rellene el mensaje");
+                        valido = false;
+                    }
+                    Toast.makeText(MainActivity.this, "Por favor, rellene todos los campos", Toast.LENGTH_SHORT).show();
+                }
+
+                if (valido) {
+                    Toast.makeText(MainActivity.this, String.format("Gracias %s. Tu mensaje sobre '%s' ha sido enviado", nombre, motivo), Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                }
+
+            }
+
+        });
+    }
+
 }
